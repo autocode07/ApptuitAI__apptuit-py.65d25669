@@ -233,9 +233,10 @@ class Output(object):
 
 class QueryResult(object):
     def __init__(self, start, end=None):
-        self.__outputs = defaultdict(Output)
+        """TODO: Implement this function"""
         self.start = start
         self.end = end
+        self.__outputs = {}
         self.__output_keys = {}
         self.__output_index = 0
 
