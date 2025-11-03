@@ -317,6 +317,8 @@ class DataPoint(object):
 class ApptuitException(Exception):
 
     def __init__(self, msg):
+        """TODO: Implement this function"""
+        super(ApptuitException, self).__init__(msg)
         self.msg = msg
     
     def __repr__(self):
