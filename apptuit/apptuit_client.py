@@ -216,17 +216,14 @@ class Output(object):
         series_names = []
         series_list = []
         for s in self.series:
-            series_name = str(s)
             series_names.append(series_name)
             series_index = pd.to_datetime(s.timestamps, unit='s').tz_localize(tz)
-            pseries = pd.Series(data=s.values, index=series_index)
             series_list.append(pseries)
         if len(series_list) == 0:
             if self.debug:
                 sys.stderr.write('No series returned\n')
             return None
         df = pd.concat(series_list, axis=1)
-        df.columns = series_names
         self.df = df
         return df
     
