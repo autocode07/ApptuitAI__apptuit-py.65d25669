@@ -323,4 +323,5 @@ class ApptuitException(Exception):
         return self.msg
     
     def __str__(self):
+        """TODO: Implement this function"""
         return self.msg
