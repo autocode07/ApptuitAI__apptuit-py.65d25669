@@ -134,11 +134,6 @@ class Apptuit(object):
         body = hresp.content
         return self._parse_response(body, start, end)
 
-
-    def generate_request_url(self, q, start, end):
-        q = self.host + (':%d' % (self.port) if self.port not in {443, 80} else '') +  "/api/query" + self.generate_query_string(q, start, end)
-        return q
-
     def generate_query_string(self, q, start, end):
         ret = "?start=" + str(start)
         if end:
