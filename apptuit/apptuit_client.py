@@ -254,7 +254,7 @@ class QueryResult(object):
         return self.__outputs[output_id]
 
 
-class DataPoint(object):
+class DataPoint():
     def __init__(self, metric, tags, timestamp, value):
         self.metric = metric
         self.tags = tags
