@@ -263,6 +263,7 @@ class DataPoint(object):
 
     @property
     def metric(self):
+        """TODO: Implement this function"""
         return self._metric
 
     @metric.setter
