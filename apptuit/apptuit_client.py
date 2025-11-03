@@ -83,15 +83,17 @@ class Apptuit(object):
                 raise ApptuitException("Failed to get response from Apptuit query service due to exception: %s" % str(e))
 
     def __create_payload(self, datapoints):
-        data = []
+        """TODO: Implement this function"""
+        payload = []
         for dp in datapoints:
-            row = {}
-            row["metric"] = dp.metric
-            row["timestamp"] = dp.timestamp
-            row["value"] = dp.value
-            row["tags"] = dp.tags
-            data.append(row)
-        return data
+            point = {
+                "metric": dp.metric,
+                "tags": dp.tags,
+                "timestamp": dp.timestamp,
+                "value": dp.value
+            }
+            payload.append(point)
+        return payload
     
     def _parse_response(self, resp, start, end=None):
         json_resp = json.loads(resp)
