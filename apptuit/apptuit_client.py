@@ -147,7 +147,7 @@ class Apptuit(object):
         return ret
 
 
-class TimeSeries(object):
+class TimeSeries():
 
     def __init__(self, metric, tags, index, values):
         self.metric = metric
