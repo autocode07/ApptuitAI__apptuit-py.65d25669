@@ -157,13 +157,13 @@ class TimeSeries(object):
         if index is not None and values is None:
             raise ValueError("values cannot be None if index is not None")
         if index is not None and values is not None:
+            self.timestamps = []
+            self.values = []
+        else:
             if len(index) != len(values):
                 raise ValueError("Length of index and values must be equal")
             self.timestamps = index
             self.values = values
-        else:
-            self.timestamps = []
-            self.values = []
 
     @property
     def metric(self):
