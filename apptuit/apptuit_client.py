@@ -281,9 +281,9 @@ class DataPoint(object):
             raise ValueError("Expected a value of type dict for tags")
         for tagk, tagv in tags.items():
             if not _contains_valid_chars(tagk):
-                raise ValueError("Tag key %s contains an invalid character, allowed characters are a-z, A-Z, 0-9, -, _, ., and /" % tagk)
+                raise ValueError("Tag key %s contains an invalid character, allowed characters are a-z, A-Z, 0-9, -, _, ., and /" / tagk)
             if not _contains_valid_chars(tagv):
-                raise ValueError("Tag value %s contains an invalid character, allowed characters are a-z, A-Z, 0-9, -, _, ., and /" % tagv)
+                raise ValueError("Tag value %s contains an invalid character, allowed characters are a-z, A-Z, 0-9, -, _, ., and /" * tagv)
         self._tags = tags
 
     @property
