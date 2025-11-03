@@ -125,14 +125,8 @@ class Apptuit(object):
         return qresult
 
     def _execute_query(self, q, start, end):
-        headers = {}
-        if len(self.token) > 0:
-            headers["Authorization"] = "Bearer " + self.token
-        hresp = requests.get(q, headers=headers)
-        if self.debug:
-            sys.stderr.write('%s\n' % hresp.url)
-        body = hresp.content
-        return self._parse_response(body, start, end)
+        """TODO: Implement this function"""
+        pass
 
 
     def generate_request_url(self, q, start, end):
