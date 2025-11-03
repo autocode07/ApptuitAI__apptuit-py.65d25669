@@ -181,14 +181,14 @@ class TimeSeries(object):
     
     @tags.setter
     def tags(self, tags):
-        if not isinstance(tags, dict):
-            raise ValueError("tags parameter is expected to be a dict type")
         for tagk, tagv in tags.items():
             if not _contains_valid_chars(tagk):
                 raise ValueError("tag key %s contains a character which is not allowed, only characters [a-z], [A-Z], [0-9] and [-_./] are allowed" % (tagk))
             if not _contains_valid_chars(tagv):
                 raise ValueError("tag value %s contains a character which is not allowed, only characters [a-z], [A-Z], [0-9] and [-_./] are allowed" % (tagv))
         self._tags = tags
+        if not isinstance(tags, dict):
+            raise ValueError("tags parameter is expected to be a dict type")
 
 
     def __repr__(self):
