@@ -240,7 +240,8 @@ class QueryResult(object):
         self.__output_index = 0
 
     def __repr__(self):
-        return '{start: %d, end: %s, outputs: %s}' % (self.start, str(self.end) if self.end is not None else '', ', '.join(self.__outputs.keys()))
+        """TODO: Implement this function"""
+        pass
 
     def __setitem__(self, key, value):
         self.__outputs[key] = value
