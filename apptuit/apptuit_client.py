@@ -21,34 +21,16 @@ def _contains_valid_chars(string):
 
 class Apptuit(object):
 
-    def __init__(self, token, host="https://api.apptuit.ai", port=443, debug=False):
-        """
-        Creates an apptuit client object
-        Params:
-            token: Token of the tenant to which we wish to connect
-            host: Host name of the query service (including the protocol)
-            port: Port on which the service is running
-
-        """
-        self.token = token
-        self.start = None
-        self.end = None
-        self.host = host
-        self.port = port
-        self.debug = debug
-    
-    def send(self, datapoints):
-        url = self.host + ":" + str(self.port) + "/api/put?sync&sync=60000"
-        data = self.__create_payload(datapoints)
-        body = json.dumps(data)
-        body = zlib.compress(body.encode("utf-8"))
-        headers = {}
-        headers["Authorization"] = "Bearer " + self.token
-        headers["Content-Type"] = "application/json"
-        headers["Content-Encoding"] = "deflate"
-        response = requests.post(url, data=body, headers=headers)
-        if response.status_code != 200 and response.status_code != 204:
-            raise ApptuitException("PUT request failed with response code: %d and response: %s" % (response.status_code, response.content))
+    def __create_payload(self, datapoints):
+        data = []
+        for dp in datapoints:
+            row = {}
+            row["metric"] = dp.metric
+            row["timestamp"] = dp.timestamp
+            row["value"] = dp.value
+            row["tags"] = dp.tags
+            data.append(row)
+        return data
 
     def query(self, q, start, end=None, retry_count=0):
         """
@@ -82,16 +64,44 @@ class Apptuit(object):
             else:
                 raise ApptuitException("Failed to get response from Apptuit query service due to exception: %s" % str(e))
 
-    def __create_payload(self, datapoints):
-        data = []
-        for dp in datapoints:
-            row = {}
-            row["metric"] = dp.metric
-            row["timestamp"] = dp.timestamp
-            row["value"] = dp.value
-            row["tags"] = dp.tags
-            data.append(row)
-        return data
+    def __init__(self, token, host="https://api.apptuit.ai", port=443, debug=False):
+        """
+        Creates an apptuit client object
+        Params:
+            token: Token of the tenant to which we wish to connect
+            host: Host name of the query service (including the protocol)
+            port: Port on which the service is running
+
+        """
+        self.token = token
+        self.start = None
+        self.end = None
+        self.host = host
+        self.port = port
+        self.debug = debug
+
+    def _execute_query(self, q, start, end):
+        headers = {}
+        if len(self.token) > 0:
+            headers["Authorization"] = "Bearer " + self.token
+        hresp = requests.get(q, headers=headers)
+        if self.debug:
+            sys.stderr.write('%s\n' % hresp.url)
+        body = hresp.content
+        return self._parse_response(body, start, end)
+    
+    def send(self, datapoints):
+        url = self.host + ":" + str(self.port) + "/api/put?sync&sync=60000"
+        data = self.__create_payload(datapoints)
+        body = json.dumps(data)
+        body = zlib.compress(body.encode("utf-8"))
+        headers = {}
+        headers["Authorization"] = "Bearer " + self.token
+        headers["Content-Type"] = "application/json"
+        headers["Content-Encoding"] = "deflate"
+        response = requests.post(url, data=body, headers=headers)
+        if response.status_code != 200 and response.status_code != 204:
+            raise ApptuitException("PUT request failed with response code: %d and response: %s" % (response.status_code, response.content))
     
     def _parse_response(self, resp, start, end=None):
         json_resp = json.loads(resp)
@@ -124,27 +134,17 @@ class Apptuit(object):
         
         return qresult
 
-    def _execute_query(self, q, start, end):
-        headers = {}
-        if len(self.token) > 0:
-            headers["Authorization"] = "Bearer " + self.token
-        hresp = requests.get(q, headers=headers)
-        if self.debug:
-            sys.stderr.write('%s\n' % hresp.url)
-        body = hresp.content
-        return self._parse_response(body, start, end)
-
-
-    def generate_request_url(self, q, start, end):
-        q = self.host + (':%d' % (self.port) if self.port not in {443, 80} else '') +  "/api/query" + self.generate_query_string(q, start, end)
-        return q
-
     def generate_query_string(self, q, start, end):
         ret = "?start=" + str(start)
         if end:
             ret += "&end=" + str(end)
         ret += "&q=" + quote(q, safe='')
         return ret
+
+
+    def generate_request_url(self, q, start, end):
+        q = self.host + (':%d' % (self.port) if self.port not in {443, 80} else '') +  "/api/query" + self.generate_query_string(q, start, end)
+        return q
 
 
 class TimeSeries(object):
