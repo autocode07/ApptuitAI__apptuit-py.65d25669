@@ -150,20 +150,11 @@ class Apptuit(object):
 class TimeSeries(object):
 
     def __init__(self, metric, tags, index, values):
+        """TODO: Implement this function"""
         self.metric = metric
         self.tags = tags
-        if index is None and values is not None:
-            raise ValueError("index cannot be None if values is not None")
-        if index is not None and values is None:
-            raise ValueError("values cannot be None if index is not None")
-        if index is not None and values is not None:
-            if len(index) != len(values):
-                raise ValueError("Length of index and values must be equal")
-            self.timestamps = index
-            self.values = values
-        else:
-            self.timestamps = []
-            self.values = []
+        self.timestamps = index
+        self.values = values
 
     @property
     def metric(self):
